@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-bone font-sans antialiased overflow-x-hidden;
+  }
+
+  /* Hide the system cursor on desktop-fine pointers; the custom cursor takes over.
+     Gate on width too so narrow windows (where the custom cursor is hidden) keep the OS cursor. */
+  @media (pointer: fine) and (min-width: 768px) {
+    body,
+    a,
+    button,
+    [role='button'] {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    @apply bg-venom text-ink;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #3afc6a, #a3ff12);
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1.5px theme('colors.venom');
+    color: transparent;
+  }
+  .text-stroke-bone {
+    -webkit-text-stroke: 1px theme('colors.bone');
+    color: transparent;
+  }
+  .text-stroke-thick {
+    -webkit-text-stroke: 2.5px theme('colors.venom');
+    color: transparent;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.28;
+  }
+  .grid-pattern {
+    background-image: linear-gradient(
+        to right,
+        rgba(58, 252, 106, 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(58, 252, 106, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .grid-pattern-dense {
+    background-image: linear-gradient(
+        to right,
+        rgba(58, 252, 106, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(58, 252, 106, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .radial-venom {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(58, 252, 106, 0.22) 0%,
+      rgba(58, 252, 106, 0.06) 30%,
+      transparent 60%
+    );
+  }
+  .glow-venom {
+    box-shadow: 0 0 30px rgba(58, 252, 106, 0.55),
+      0 0 80px rgba(58, 252, 106, 0.25);
+  }
+  .drop-glow-venom {
+    filter: drop-shadow(0 0 24px rgba(58, 252, 106, 0.55))
+      drop-shadow(0 0 6px rgba(58, 252, 106, 0.85));
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+/* Claw mark draws itself during the loader */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.claw-draw path {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.claw-draw path:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.claw-draw path:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Scanline overlay used inside the hero */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(58, 252, 106, 0.04) 0px,
+    rgba(58, 252, 106, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Subtle vertical static for the detail modal */
+.static-noise {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
